@@ -1,0 +1,19 @@
+
+# Run everything: docker compose up --build
+
+services:
+  ui:                      # Streamlit app -> http://localhost:8501
+    build: .
+    ports: ["8501:8501"]
+    env_file: .env         # Your keys stay out of the image
+    volumes: ["helpnest_storage:/app/storage"]
+
+  api:                     # FastAPI backend -> http://localhost:8000/docs
+    build: .
+    command: ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports: ["8000:8000"]
+    env_file: .env
+    volumes: ["helpnest_storage:/app/storage"]
+
+volumes:
+  helpnest_storage:

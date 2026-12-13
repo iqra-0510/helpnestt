@@ -1,0 +1,17 @@
+streamlit
+pandas
+openpyxl
+python-dotenv
+groq
+langgraph
+langchain-groq
+langchain-core
+pydantic
+fastapi
+uvicorn
+python-multipart
+mcp<2
+langchain-mcp-adapters
+fastembed
+edge-tts
+langsmith
